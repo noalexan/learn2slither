@@ -92,7 +92,7 @@ fn main() {
                 }
 
                 let state = State::from_board(&board);
-                let action = q_table.get(&state).unwrap().best();
+                let action = q_table.row(state).best();
 
                 let mut snake = board.snake_mut();
                 let length = snake.length();
