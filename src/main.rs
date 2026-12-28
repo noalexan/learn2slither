@@ -66,7 +66,7 @@ fn main() {
     } else {
         (
             Window::new(
-                "qLearning - nibbler",
+                "qLearning - learn2slither",
                 WIDTH,
                 HEIGHT,
                 WindowOptions::default(),
