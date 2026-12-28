@@ -20,7 +20,7 @@ const HEIGHT: usize = 500;
 const SIMULTANEOUS: usize = 1024;
 const GENERATIONS: usize = 10;
 
-const ADDED_MOVES_ON_GROW: usize = 32;
+const ADDED_MOVES_ON_GROW: usize = 128;
 
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
