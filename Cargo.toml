@@ -13,3 +13,4 @@ serde = { version = "1.0.228", features = ["derive"] }
 serde_yaml = "0.9.34"
 strum = "0.27.2"
 strum_macros = "0.27.2"
+ctrlc = "3.5.2"

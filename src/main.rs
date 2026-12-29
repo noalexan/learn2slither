@@ -1,3 +1,9 @@
+use std::fs;
+use std::io::{self, Write};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Instant;
+
 use crate::environment::Environment;
 use crate::q_table::{GetBest, GetRow, Loadable, QTable, Savable, q};
 use clap::Parser;
@@ -37,11 +43,14 @@ struct Args {
     #[arg(long)]
     load: Option<String>,
 
-    #[arg(long, conflicts_with = "demo")]
+    #[arg(long, num_args=0..=1, default_missing_value = "", conflicts_with = "demo")]
     save: Option<String>,
 
     #[arg(long, requires = "load", default_value_t = false)]
     demo: bool,
+
+    #[arg(long, default_value_t = false)]
+    profile: bool,
 
     #[arg(long, conflicts_with = "demo", default_value_t = false)]
     headless: bool,
@@ -61,6 +70,21 @@ fn main() {
         _ => HashMap::new(),
     };
 
+    // Atomic shutdown flag — set by SIGINT handler, checked by loops
+    let shutdown_flag = Arc::new(AtomicBool::new(false));
+    let shutdown_flag_clone = shutdown_flag.clone();
+
+    ctrlc::set_handler(move || {
+        // A second Ctrl-C quits immediately, e.g. at the save prompt
+        if shutdown_flag_clone.swap(true, Ordering::Relaxed) {
+            std::process::exit(130);
+        }
+        println!("\n\n\x1b[33m✨ SIGINT received — stopping simulation...\x1b[0m");
+    })
+    .expect("Failed to set SIGINT handler");
+
+    let mut total_steps: usize = 0;
+    let training_start = Instant::now();
     let (mut window, mut framebuffer) = if args.headless {
         (None, None)
     } else {
@@ -81,12 +105,15 @@ fn main() {
             let mut board = Board::new(args.width, args.height);
             let mut remaining_moves = 64;
 
-            if !window.as_ref().unwrap().is_open() {
+            if !window.as_ref().unwrap().is_open() || shutdown_flag.load(Ordering::Relaxed) {
                 break;
             }
 
             loop {
-                if !window.as_ref().unwrap().is_open() || board.is_stopped() || remaining_moves <= 0
+                if !window.as_ref().unwrap().is_open()
+                    || shutdown_flag.load(Ordering::Relaxed)
+                    || board.is_stopped()
+                    || remaining_moves <= 0
                 {
                     break;
                 }
@@ -137,18 +164,23 @@ fn main() {
                 let length = board.snake().length();
 
                 println!(
-                    "\x1b[31;1m()\x1b[0m => \x1b[32;1mscord: {:5}\x1b[0m, \x1b[33;1mlength: {:3}\x1b[0m",
+                    "\x1b[32;1mscore: {:5}\x1b[0m, \x1b[33;1mlength: {:3}\x1b[0m",
                     score, length
                 );
             }
         }
     } else {
-        for generation in 0..args.generations {
+        'training: for generation in 0..args.generations {
             let mut environments: Vec<Environment> = (0..args.populations)
                 .map(|population| Environment::new(generation, population))
                 .collect();
 
+            let step_start = Instant::now();
             loop {
+                if shutdown_flag.load(Ordering::Relaxed) {
+                    break 'training;
+                }
+
                 let active_environments: Vec<_> = environments
                     .iter_mut()
                     .filter(|env| !env.board.is_stopped() && env.remaining_moves > 0)
@@ -157,6 +189,10 @@ fn main() {
                 if window.as_ref().is_some_and(|window| !window.is_open())
                     || active_environments.is_empty()
                 {
+                    if args.profile {
+                        let step_ms = step_start.elapsed().as_secs_f64() * 1000.0;
+                        eprintln!("PROFILE: step_ms={:.3}", step_ms);
+                    }
                     break;
                 }
 
@@ -194,6 +230,7 @@ fn main() {
                     *q(&mut q_table, state, action) = updated_q_value;
 
                     env.remaining_moves -= 1;
+                    total_steps += 1;
 
                     if !args.headless {
                         let boards_on_row = args.populations.isqrt();
@@ -238,42 +275,84 @@ fn main() {
             }
 
             if args.verbose {
-                let scores = environments.iter().map(|env| env.board.score());
+                let scores: Vec<usize> = environments.iter().map(|env| env.board.score()).collect();
                 let len = scores.len();
-                let min = scores.clone().min().unwrap_or_default();
-                let max = scores.clone().max().unwrap_or_default();
-                let sum: usize = scores.sum();
-                let len_max = environments
-                    .iter()
-                    .map(|env| env.board.snake().length())
-                    .max()
-                    .unwrap_or_default();
+                let score_min = scores.iter().copied().min().unwrap_or(0);
+                let score_max = scores.iter().copied().max().unwrap_or(0);
+                let score_mean: f64 = if len > 0 {
+                    scores.iter().sum::<usize>() as f64 / len as f64
+                } else {
+                    0.0
+                };
+
                 let lengths: Vec<usize> = environments
                     .iter()
                     .map(|env| env.board.snake().length())
                     .collect();
-                let len_sum: usize = lengths.iter().sum();
-                let len_mean: usize = if !lengths.is_empty() {
-                    len_sum / lengths.len()
+                let len_min = lengths.iter().min().copied().unwrap_or(0);
+                let len_max = lengths.iter().max().copied().unwrap_or(0);
+                let len_mean: f64 = if !lengths.is_empty() {
+                    lengths.iter().sum::<usize>() as f64 / lengths.len() as f64
                 } else {
-                    0
+                    0.0
                 };
 
                 println!(
-                    "\x1b[31;1mGeneration {:5}/{}\x1b[0m => \x1b[32;1mmin: {:5}\x1b[0m, \x1b[33;1mmax: {:5}\x1b[0m, \x1b[34;1mavrg: {:5}\x1b[0m, \x1b[35;1mlen (max): {:2}\x1b[0m, \x1b[36;1mlen (mean): {:2}\x1b[0m",
+                    "\x1b[31;1mGeneration {:5}/{}\x1b[0m\t=>\t\x1b[32;1mscore(min): {:5}\x1b[0m\t\x1b[33;1mscore(max): {:5}\x1b[0m\t\x1b[34;1mscore(mean): {:.2}\x1b[0m\t\x1b[35;1mlen(min): {:4}\x1b[0m\t\x1b[36;1mlen(max): {:4}\x1b[0m\t\x1b[33;1mlen(mean): {:.2}\x1b[0m",
                     generation + 1,
                     args.generations,
-                    min,
-                    max,
-                    sum / len,
+                    score_min,
+                    score_max,
+                    score_mean,
+                    len_min,
                     len_max,
                     len_mean
                 );
             }
         }
 
-        if let Some(path) = &args.save {
-            q_table.save(&path).unwrap()
+        if args.profile {
+            let seconds = training_start.elapsed().as_secs_f64();
+            eprintln!(
+                "PROFILE: total_steps={} total_s={:.3} steps_per_s={:.0}",
+                total_steps,
+                seconds,
+                total_steps as f64 / seconds
+            );
+        }
+
+        let save_requested = if shutdown_flag.load(Ordering::Relaxed) {
+            println!(
+                "\n\x1b[33m✨ Training interrupted — save Q-table before exiting? [y/N]: \x1b[0m"
+            );
+            io::stdout().flush().unwrap();
+            let mut input = String::new();
+            io::stdin().read_line(&mut input).unwrap();
+            let confirmed = input.trim().eq_ignore_ascii_case("y");
+            if !confirmed {
+                println!("\x1b[33m✗ Save skipped.\x1b[0m");
+            }
+            confirmed
+        } else {
+            println!("\x1b[32m✓ Training complete.\x1b[0m");
+            args.save.is_some()
         };
+
+        if save_requested {
+            let path = args.save.filter(|p| !p.is_empty()).unwrap_or_else(|| {
+                format!(
+                    "models/learn2slither_{}p{}g.qTable",
+                    args.populations, args.generations
+                )
+            });
+
+            // Ensure parent directory exists
+            if let Some(parent) = std::path::Path::new(&path).parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+
+            q_table.save(&path).unwrap();
+            println!("\x1b[32m✓ Q-table saved to '{}'\x1b[0m", path);
+        }
     }
 }
