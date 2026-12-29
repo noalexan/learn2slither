@@ -18,12 +18,12 @@ pub struct Environment {
 }
 
 impl Environment {
-    pub fn new(generation: usize, population: usize) -> Self {
+    pub fn new(generation: usize, population: usize, width: usize, height: usize) -> Self {
         Self {
             generation,
             population,
             rng: rand::rng(),
-            board: Board::new(12, 12),
+            board: Board::new(width, height),
             remaining_moves: MOVES,
         }
     }

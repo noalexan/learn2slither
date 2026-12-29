@@ -172,7 +172,9 @@ fn main() {
     } else {
         'training: for generation in 0..args.generations {
             let mut environments: Vec<Environment> = (0..args.populations)
-                .map(|population| Environment::new(generation, population))
+                .map(|population| {
+                    Environment::new(generation, population, args.width, args.height)
+                })
                 .collect();
 
             let step_start = Instant::now();
