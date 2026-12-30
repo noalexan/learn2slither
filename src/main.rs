@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use crate::environment::{Environment, epsilon};
 use crate::q_table::{GetBest, GetRow, Loadable, QTable, Savable};
-use crate::training::step;
+use crate::training::{Games, parallel_generation, step};
 use clap::Parser;
 use minifb::{Window, WindowOptions};
 use rust_a_nibbler_wrapper::*;
@@ -167,31 +167,45 @@ fn main() {
         'training: for generation in 0..args.generations {
             let epsilon = epsilon(generation, args.generations);
             let step_start = Instant::now();
-            let mut environments: Vec<Environment> = (0..args.populations)
-                .map(|population| Environment::new(population, args.width, args.height))
-                .collect();
-
-            loop {
+            let games = if args.headless {
+                let (games, steps) = parallel_generation(
+                    &mut q_table,
+                    args.populations,
+                    args.width,
+                    args.height,
+                    epsilon,
+                    &shutdown_flag,
+                );
+                total_steps += steps;
                 if shutdown_flag.load(Ordering::Relaxed) {
                     break 'training;
                 }
-
-                let active_environments: Vec<_> = environments
-                    .iter_mut()
-                    .filter(|env| !env.board.is_stopped() && env.remaining_moves > 0)
+                games
+            } else {
+                let mut environments: Vec<Environment> = (0..args.populations)
+                    .map(|population| Environment::new(population, args.width, args.height))
                     .collect();
 
-                if window.as_ref().is_some_and(|window| !window.is_open())
-                    || active_environments.is_empty()
-                {
-                    break;
-                }
+                loop {
+                    if shutdown_flag.load(Ordering::Relaxed) {
+                        break 'training;
+                    }
 
-                for env in active_environments {
-                    step(env, &mut q_table, epsilon);
-                    total_steps += 1;
+                    let active_environments: Vec<_> = environments
+                        .iter_mut()
+                        .filter(|env| !env.board.is_stopped() && env.remaining_moves > 0)
+                        .collect();
 
-                    if !args.headless {
+                    if window.as_ref().is_some_and(|window| !window.is_open())
+                        || active_environments.is_empty()
+                    {
+                        break;
+                    }
+
+                    for env in active_environments {
+                        step(env, &mut q_table, epsilon);
+                        total_steps += 1;
+
                         let boards_on_row = args.populations.isqrt();
 
                         let board_width = WIDTH as f64 / boards_on_row as f64;
@@ -224,14 +238,22 @@ fn main() {
                             }
                         }
                     }
+
+                    if let Some(w) = window.as_mut()
+                        && let Some(fb) = framebuffer.as_ref()
+                    {
+                        w.update_with_buffer(fb.as_ref(), WIDTH, HEIGHT).unwrap();
+                    }
                 }
 
-                if let Some(w) = window.as_mut()
-                    && let Some(fb) = framebuffer.as_ref()
-                {
-                    w.update_with_buffer(fb.as_ref(), WIDTH, HEIGHT).unwrap();
+                Games {
+                    scores: environments.iter().map(|env| env.board.score()).collect(),
+                    lengths: environments
+                        .iter()
+                        .map(|env| env.board.snake().length())
+                        .collect(),
                 }
-            }
+            };
 
             if args.profile {
                 let step_ms = step_start.elapsed().as_secs_f64() * 1000.0;
@@ -239,7 +261,7 @@ fn main() {
             }
 
             if args.verbose {
-                let scores: Vec<usize> = environments.iter().map(|env| env.board.score()).collect();
+                let scores = games.scores;
                 let len = scores.len();
                 let score_min = scores.iter().copied().min().unwrap_or(0);
                 let score_max = scores.iter().copied().max().unwrap_or(0);
@@ -249,10 +271,7 @@ fn main() {
                     0.0
                 };
 
-                let lengths: Vec<usize> = environments
-                    .iter()
-                    .map(|env| env.board.snake().length())
-                    .collect();
+                let lengths = games.lengths;
                 let len_min = lengths.iter().min().copied().unwrap_or(0);
                 let len_max = lengths.iter().max().copied().unwrap_or(0);
                 let len_mean: f64 = if !lengths.is_empty() {
