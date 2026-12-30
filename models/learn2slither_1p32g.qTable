@@ -1,0 +1,2800 @@
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+: Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: -0.05071542860890555
+    visits: 3
+  Down:
+    value: -0.04930975763328389
+    visits: 5
+  Up:
+    value: -0.048394103500605905
+    visits: 20
+  Left:
+    value: -0.04842122058628785
+    visits: 4
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+: Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.060860017596575555
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedAdjacent
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.025
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 19.9775
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+  Down:
+    value: 10.002316712332355
+    visits: 5
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.06464499195388831
+    visits: 1
+  Left:
+    value: -0.0475
+    visits: 1
+  Up:
+    value: -0.0475
+    visits: 1
+  Right:
+    value: -6.60604570497981
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.0475
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.0623213654740572
+    visits: 1
+  Right:
+    value: -0.0475
+    visits: 2
+  Up:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+: Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 1.3710531224461788
+    visits: 11
+  Up:
+    value: -10.0
+    visits: 1
+  Left:
+    value: -0.0366388418043652
+    visits: 3
+  Down:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: -0.0475
+    visits: 1
+  Left:
+    value: -0.05055402794572491
+    visits: 2
+  Right:
+    value: -0.0475
+    visits: 1
+  Down:
+    value: -0.0315727416599129
+    visits: 4
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.0475
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.0606571488755148
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 20.0
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedAdjacent
+: Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -0.0475
+    visits: 1
+  Right:
+    value: -5.0225
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedAdjacent
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -5.0
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 20.0
+    visits: 1
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.025
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenFar
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Down:
+    value: -10.0
+    visits: 1
+  Left:
+    value: -0.04837242738429369
+    visits: 4
+  Up:
+    value: -10.0
+    visits: 2
+  Right:
+    value: -0.05582620780760798
+    visits: 4
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -10.0
+    visits: 1
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.025
+    visits: 1
+  Left:
+    value: -0.060860017596575555
+    visits: 1
+  Down:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 19.983038781835088
+    visits: 4
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.05797495762392868
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+: Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.06775
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.0475
+    visits: 1
+  Up:
+    value: -10.0
+    visits: 2
+  Down:
+    value: -0.032165692079647985
+    visits: 3
+  Right:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.0475
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.05721502965216976
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -10.0
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: RedAdjacent
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -10.0
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: RedFar
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -10.0
+    visits: 1
+  Right:
+    value: -10.0
+    visits: 2
+  Down:
+    value: -0.04457444914448816
+    visits: 4
+  Up:
+    value: -10.0
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenAdjacent
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.0475
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedAdjacent
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: -0.06066823821261583
+    visits: 1
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 25.09386790102716
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Right:
+    value: -0.05219400283942913
+    visits: 5
+  Left:
+    value: 1.1011570198739744
+    visits: 3
+  Down:
+    value: -10.0
+    visits: 1
+  Up:
+    value: -10.0
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -10.0
+    visits: 1
+  Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: -10.0
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+: Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -10.0
+    visits: 1
+  Up:
+    value: -10.0
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.025
+    visits: 2
+  Left:
+    value: -0.0475
+    visits: 1
+  Right:
+    value: -0.04630931085534108
+    visits: 2
+  Up:
+    value: -0.04409929831956125
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedAdjacent
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.0475
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.025
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenFar
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 1.2564213354263263
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+  Left:
+    value: -0.060205996038527394
+    visits: 1
+  Up:
+    value: -0.04935985802187076
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: GreenAdjacent
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.05631432445337326
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.06993918086721553
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+: Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Near
+    apple: None
+: Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -0.06732271356315886
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.0475
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: -0.040700148830849284
+    visits: 8
+  Left:
+    value: -0.05071542860890555
+    visits: 3
+  Right:
+    value: -0.05071542860890555
+    visits: 3
+  Down:
+    value: -0.047537400770004554
+    visits: 6
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.06401037376123146
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.025
+    visits: 1
+  Right:
+    value: 4.042306750247377
+    visits: 12
+  Up:
+    value: -0.04205734734624676
+    visits: 3
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+: Down:
+    value: -10.0
+    visits: 1
+  Up:
+    value: -10.0
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+: Down:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.025
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.025
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.03984446399619506
+    visits: 2
+  Right:
+    value: -0.04865878844956832
+    visits: 2
+  Up:
+    value: -0.0366388418043652
+    visits: 3
+  Left:
+    value: -0.0289951002802395
+    visits: 6
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: GreenAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.025
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: -0.06442408049561188
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.0475
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -10.0
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: GreenAdjacent
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Up:
+    value: 1.378484935612298
+    visits: 2
+  Right:
+    value: -0.039813984701617136
+    visits: 5
+  Left:
+    value: -0.0366388418043652
+    visits: 3
+  Down:
+    value: -0.04865878844956832
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: -0.0475
+    visits: 1
+  Right:
+    value: -0.027681190823837843
+    visits: 6
+  Down:
+    value: -0.0475
+    visits: 1
+  Left:
+    value: -0.03984446399619506
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.0475
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.06775
+    visits: 1
+  Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: -0.03868694318285287
+    visits: 4
+  Down:
+    value: -0.04950189567189507
+    visits: 4
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Left:
+    value: -0.054227403391843475
+    visits: 4
+  Down:
+    value: -10.0
+    visits: 1
+  Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: 0.7504812688017612
+    visits: 10
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Up:
+    value: -0.025
+    visits: 4
+  Left:
+    value: -0.040608979259253886
+    visits: 4
+  Down:
+    value: -0.0366388418043652
+    visits: 3
+  Right:
+    value: -0.05441089472489237
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -0.025
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.04750000000000001
+    visits: 2
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.025
+    visits: 1
+  Left:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenFar
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Down:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.025
+    visits: 1
+  Left:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.05856108373567937
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: -5.0
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+: Left:
+    value: -0.025
+    visits: 1
+  Down:
+    value: -0.025
+    visits: 1
+  Right:
+    value: -0.025
+    visits: 1
+  Up:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: RedAdjacent
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -5.0
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.057441469583280835
+    visits: 3
+  Left:
+    value: -0.05316407241968114
+    visits: 5
+  Up:
+    value: -0.04862517937004561
+    visits: 6
+  Right:
+    value: -0.05268513353755395
+    visits: 10
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenAdjacent
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.06415764062818274
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+: Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 2.3711509934056267
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenAdjacent
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: RedAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: 19.967025042376072
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.025
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Down:
+    value: -0.04624977890031433
+    visits: 8
+  Left:
+    value: -0.052728242069940756
+    visits: 10
+  Up:
+    value: -0.04952623182998692
+    visits: 3
+  Right:
+    value: -0.05145207327853407
+    visits: 7
+? up:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Down:
+    value: -0.025
+    visits: 1
+  Left:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.05116326689509169
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenAdjacent
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: 19.963397161367737
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Right:
+    value: -0.0475
+    visits: 1
+  Left:
+    value: -0.05110122722243735
+    visits: 2
+  Up:
+    value: -0.05263374691774191
+    visits: 5
+  Down:
+    value: -0.04890926181929103
+    visits: 7
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: RedAdjacent
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: -0.0475
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.0475
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: GreenAdjacent
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: None
+: Right:
+    value: -0.06522007743805214
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Near
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: GreenFar
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.025
+    visits: 1
+  Up:
+    value: 0.0
+    visits: 0
+  Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: -0.025
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: GreenFar
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+: Down:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.0475
+    visits: 1
+? up:
+    obstacle: Wall
+    distance: Adjacent
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Up:
+    value: -10.0
+    visits: 1
+  Right:
+    value: -0.05987130994666254
+    visits: 13
+  Down:
+    value: -0.06029657518628727
+    visits: 5
+  Left:
+    value: 3.0328226754653045
+    visits: 12
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.04218793402271863
+    visits: 8
+  Down:
+    value: -0.049168698403918895
+    visits: 6
+  Up:
+    value: -0.04541307893847022
+    visits: 4
+  Right:
+    value: -0.04761538498743042
+    visits: 5
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: None
+  down:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Wall
+    distance: Far
+    apple: RedFar
+: Up:
+    value: 0.0
+    visits: 0
+  Left:
+    value: 0.0
+    visits: 0
+  Down:
+    value: -0.025
+    visits: 1
+  Right:
+    value: 0.0
+    visits: 0
+? up:
+    obstacle: Wall
+    distance: Medium
+    apple: RedFar
+  down:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  left:
+    obstacle: Wall
+    distance: Far
+    apple: None
+  right:
+    obstacle: Body
+    distance: Adjacent
+    apple: None
+: Left:
+    value: -0.0475
+    visits: 1
+  Down:
+    value: 0.0
+    visits: 0
+  Right:
+    value: 0.0
+    visits: 0
+  Up:
+    value: -0.025
+    visits: 1
