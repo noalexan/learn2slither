@@ -11,27 +11,19 @@ use rand::{
 #[repr(usize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, EnumIter, Serialize, Deserialize)]
 pub enum Action {
-    Forward,
+    Up,
+    Down,
     Left,
     Right,
 }
 
 impl Action {
-    pub fn into_direction(self, d: Direction) -> Direction {
+    pub fn into_direction(self) -> Direction {
         match self {
-            Action::Left => match d {
-                Direction::Up => Direction::Left,
-                Direction::Down => Direction::Right,
-                Direction::Left => Direction::Down,
-                Direction::Right => Direction::Up,
-            },
-            Action::Forward => d,
-            Action::Right => match d {
-                Direction::Up => Direction::Right,
-                Direction::Down => Direction::Left,
-                Direction::Left => Direction::Up,
-                Direction::Right => Direction::Down,
-            },
+            Action::Up => Direction::Up,
+            Action::Down => Direction::Down,
+            Action::Left => Direction::Left,
+            Action::Right => Direction::Right,
         }
     }
 }

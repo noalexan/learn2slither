@@ -4,8 +4,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
 
-use crate::environment::Environment;
-use crate::q_table::{GetBest, GetRow, Loadable, QTable, Savable, q};
+use crate::environment::{Environment, epsilon};
+use crate::q_table::{GetBest, GetRow, Loadable, QTable, Savable};
+use crate::training::step;
 use clap::Parser;
 use minifb::{Window, WindowOptions};
 use rust_a_nibbler_wrapper::*;
@@ -16,17 +17,13 @@ pub mod action;
 pub mod environment;
 pub mod q_table;
 pub mod state;
-
-const LEARNING_RATE: f64 = 0.2;
-const GAMMA: f64 = 0.9;
+pub mod training;
 
 const WIDTH: usize = 500;
 const HEIGHT: usize = 500;
 
 const SIMULTANEOUS: usize = 1024;
 const GENERATIONS: usize = 10;
-
-const ADDED_MOVES_ON_GROW: usize = 128;
 
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
@@ -70,12 +67,10 @@ fn main() {
         _ => HashMap::new(),
     };
 
-    // Atomic shutdown flag — set by SIGINT handler, checked by loops
     let shutdown_flag = Arc::new(AtomicBool::new(false));
     let shutdown_flag_clone = shutdown_flag.clone();
 
     ctrlc::set_handler(move || {
-        // A second Ctrl-C quits immediately, e.g. at the save prompt
         if shutdown_flag_clone.swap(true, Ordering::Relaxed) {
             std::process::exit(130);
         }
@@ -118,14 +113,13 @@ fn main() {
                     break;
                 }
 
-                let state = State::from_board(&board);
+                let (state, orientation) = State::from_board(&board);
                 let action = q_table.row(state).best();
 
                 let mut snake = board.snake_mut();
                 let length = snake.length();
-                let dir = snake.direction();
 
-                snake.change_direction(action.into_direction(dir));
+                snake.change_direction(orientation.to_board(action).into_direction());
                 board.update();
 
                 if length < board.snake().length() {
@@ -171,13 +165,12 @@ fn main() {
         }
     } else {
         'training: for generation in 0..args.generations {
+            let epsilon = epsilon(generation, args.generations);
+            let step_start = Instant::now();
             let mut environments: Vec<Environment> = (0..args.populations)
-                .map(|population| {
-                    Environment::new(generation, population, args.width, args.height)
-                })
+                .map(|population| Environment::new(population, args.width, args.height))
                 .collect();
 
-            let step_start = Instant::now();
             loop {
                 if shutdown_flag.load(Ordering::Relaxed) {
                     break 'training;
@@ -191,47 +184,11 @@ fn main() {
                 if window.as_ref().is_some_and(|window| !window.is_open())
                     || active_environments.is_empty()
                 {
-                    if args.profile {
-                        let step_ms = step_start.elapsed().as_secs_f64() * 1000.0;
-                        eprintln!("PROFILE: step_ms={:.3}", step_ms);
-                    }
                     break;
                 }
 
                 for env in active_environments {
-                    let state = env.get_state();
-                    let action = env.get_action(&mut q_table);
-
-                    let mut snake = env.board.snake_mut();
-                    let snake_length = snake.length();
-                    let dir = snake.direction();
-
-                    let q_value = *q(&mut q_table, state, action);
-
-                    snake.change_direction(action.into_direction(dir));
-                    env.board.update();
-
-                    let reward: f64 = if snake_length < env.board.snake().length() {
-                        env.remaining_moves += ADDED_MOVES_ON_GROW;
-                        20.0
-                    } else if snake_length > env.board.snake().length() {
-                        -5.0
-                    } else if env.board.snake().is_dead() {
-                        -10.0
-                    } else {
-                        -0.025
-                    } + (snake_length as f64
-                        / ((env.board.width() - 2) * (env.board.height() - 2)) as f64
-                        * 5.0);
-
-                    let ns = env.get_state();
-                    let na = q_table.row(ns).best();
-                    let nq = *q(&mut q_table, ns, na);
-
-                    let updated_q_value = q_value + LEARNING_RATE * (reward + GAMMA * nq - q_value);
-                    *q(&mut q_table, state, action) = updated_q_value;
-
-                    env.remaining_moves -= 1;
+                    step(env, &mut q_table, epsilon);
                     total_steps += 1;
 
                     if !args.headless {
@@ -274,6 +231,11 @@ fn main() {
                 {
                     w.update_with_buffer(fb.as_ref(), WIDTH, HEIGHT).unwrap();
                 }
+            }
+
+            if args.profile {
+                let step_ms = step_start.elapsed().as_secs_f64() * 1000.0;
+                eprintln!("PROFILE: step_ms={:.3}", step_ms);
             }
 
             if args.verbose {
@@ -348,7 +310,6 @@ fn main() {
                 )
             });
 
-            // Ensure parent directory exists
             if let Some(parent) = std::path::Path::new(&path).parent() {
                 let _ = fs::create_dir_all(parent);
             }
